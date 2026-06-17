@@ -1260,7 +1260,7 @@
                 </div>
                 <div class="stat-item">
                     <span class="stat-val" id="stat-days-left">- 日</span>
-                    <span class="stat-label">Tシャツ締切まで</span>
+                    <span class="stat-label">寄付締切(6/30)まで</span>
                 </div>
 
             </div>
@@ -1311,7 +1311,7 @@
                     <tr>
                         <td class="label"><span class="nobrk">受付締切</span></td>
                         <td>
-                            <span class="nobrk">【Tシャツ】2026年6月17日（水）まで</span><br>
+                            <span class="nobrk" style="text-decoration: line-through; color: var(--text-muted);">【Tシャツ】受付終了しました</span><br>
                             <span class="nobrk">【寄付のみ】2026年6月30日（火）まで</span>
                         </td>
                     </tr>
@@ -1454,11 +1454,11 @@
                                 <span class="choice-desc">金額は問いません。いただいたご支援はそのまま全額、選手たちの遠征費になります！</span>
                             </div>
                         </div>
-                        <div class="choice-card" id="btn-tshirt" onclick="toggleSupportMethod('tshirt')">
-                            <input type="checkbox" id="chk-tshirt" name="supportType" value="tshirt">
+                        <div class="choice-card" id="btn-tshirt" style="opacity: 0.6; cursor: not-allowed; background-color: #f1f5f9;">
+                            <input type="checkbox" id="chk-tshirt" name="supportType" value="tshirt" disabled>
                             <div class="choice-content">
-                                <span class="choice-title">👕 【リターンあり】Tシャツ購入で支援</span>
-                                <span class="choice-desc">1枚 2,000円 / 特製デザインのTシャツをお返しします</span>
+                                <span class="choice-title" style="color: var(--text-muted);">👕 【受付終了】Tシャツ購入</span>
+                                <span class="choice-desc">6月17日をもって、Tシャツの販売受付は終了いたしました。温かいご支援のみ引き続き受け付けております。</span>
                             </div>
                         </div>
                     </div>
@@ -1741,8 +1741,7 @@
                 <p style="margin-top: 10px; font-weight: 500;">【お振込・送金のお願い】</p>
                 <p>
                     <span class="nobrk">大変お手数ですが、</span>
-                    <span class="nobrk">【Tシャツ】6月17日（水）までに、</span>
-                    <span class="nobrk">【寄付のみ】6月30日（火）までに</span><br>
+                    <span class="nobrk">6月30日（火）までに</span><br>
                     ご選択いただいた下記口座またはアカウント宛てにお手続きをお願いいたします。
                 </p>
 
@@ -1985,8 +1984,8 @@
             const targetAmount = 1000000;
             const percentage = Math.min(Math.round((currentAmount / targetAmount) * 100), 100);
 
-            // 残り日数の計算 (Tシャツの締切である6月17日を優先表示)
-            const deadline = new Date("2026-06-17T23:59:59+09:00");
+            // 残り日数の計算 (寄付の締切である6月30日を表示)
+            const deadline = new Date("2026-06-30T23:59:59+09:00");
             const now = new Date();
             const diffTime = deadline - now;
             const diffDays = Math.max(0, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
